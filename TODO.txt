@@ -25,7 +25,7 @@ Task 11                   Game Structure               Pending                  
 
 Task 12(temp)             Extend Gameplay              Done                     (data json files) combine data.json & new_data.json to the data1.json in its format.
 
-Task 13                   Extend Gameplay              Pending                  (datahandle.py) have an option of creating dynamic polynomial questions :)
+Task 13                   Extend Gameplay              in-progress              (datahandle.py) have an option of creating dynamic polynomial questions :)
 
 Task 14                   New Feature                  Pending                  Add some "power-ups" like partial invincibility, destroy blocks, gain health etc;
 
