@@ -32,29 +32,41 @@ class Question:
         return ques
     
     def algebric_question(self):
-        b = r.randint(21, 400)
-        a = r.randint(b + 1, 402)
         op = r.randint(0, 2)
-        if op == 0:
-            # a - x = b  => x = a - b
-            answer = a - b
-            ques = f"What is {a} - ?? = {b}"
-        elif op == 1:
-            # a + x = b  => x = b - a
-            answer = b - a
-            ques = f"What is {a} + ?? = {b}"
-        else:
-            # a / x = 1/b => x = a * b
+
+        if op == 2:
+            # multiplication mode
+            b = r.randint(2, 31)
+            a = r.randint(2, min(99 // b, 31))
+
             answer = a * b
             ques = f"What is {a} / ?? = 1/{b}"
-        
-        options = [answer]
-        
+
+        else:
+            b = r.randint(21, 50)
+            a = r.randint(b+1, max( b+2, 99-b))
+
+            if op == 0:
+                answer = a - b
+                ques = f"What is {a} - ?? = {b}"
+
+            else:
+                answer = b - a
+                ques = f"What is {a} + ?? = {b}"
+
+        options = {answer}
+
         while len(options) < 4:
-            fake = answer + r.randint(-50, 50)
-            if fake > 0:
-                options.append(fake)
+            if op == 2:
+                fake = r.randint(1, 105)
+            else:
+                fake = answer + r.randint(-50, 50)
+
+            options.add(fake)
+
+        options = list(options)
         r.shuffle(options)
+    
         return {
             "question": ques,
             "options": [str(x) for x in options],
@@ -68,7 +80,6 @@ class Question:
             self.question = ques['question']
             self.option = ques['options']
             self.correct = ques['correct_answer']
-            print(self.correct)
             return
             # raise IndexError("No More Question Left")
         ques = self.__class__.data[self.__class__.INDEX_LIST[0]]
