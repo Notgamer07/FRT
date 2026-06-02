@@ -32,6 +32,7 @@ class Block(pygame.sprite.Sprite):
         if not self._needs_update:
             return
 
+        # UpperBounds of text surface. that is having some padding between edge of block and text
         max_width = self.rect.width - 20
         max_height = self.rect.height - 20
         font_size = int(min(max_width, max_height))
@@ -45,6 +46,7 @@ class Block(pygame.sprite.Sprite):
                 break
             font_size -= 1
 
+        # if not no font fits till size 5 then take size font size 10 and display that motherfucker outside screen so that i have to resize this shit
         if not self._text_surf:
             self._text_surf = pygame.font.SysFont(self.font_name, 10).render(self.text, True, self.text_color)
 
