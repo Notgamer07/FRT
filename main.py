@@ -6,6 +6,9 @@ import random
 from os.path import dirname, join
 from UI import Block, Label
 
+# A GameState object will be create that will store the running game's state so that powerups can modify them
+class GameState:
+    pass
 
 def collision(obj, player, button)->bool | None:
     # Checks whether the button has collided or not and if collided, is it correct button or not
@@ -32,6 +35,9 @@ HEIGHT = 600
 screen = pygame.display.set_mode((WIDTH,HEIGHT))
 pygame.display.set_caption("FRT : Please Do Enjoy :) ")
 
+# object of GameState, it needs to ahve running game's state
+game = GameState()
+
 playerWidth = 90
 playerHeight = 20
 playerColor = (255,255,255) #white
@@ -41,17 +47,17 @@ playerPos = pygame.math.Vector2(player.center)
 
 health = pygame.image.load(join(dirname(__file__), "img", "red-heart.png")).convert_alpha()
 health_rect = health.get_rect()
-lifes = 3
+game.lifes = 3
 
 '''TO HANDLE PLAYER MOVEMENT'''
 speed = 400
 direction = pygame.math.Vector2(0,0)
 
-score = 0
+game.score = 0
 
-ques = Question() 
+game.ques = Question() 
 label: Label = Label(
-        0, 0, (450, 40), ques.question,
+        0, 0, (450, 40), game.ques.question,
         color=(0,0,0), text_color=(177, 90, 255),
         font=('Arial', 40), bold=True,
         autofit=True
@@ -64,7 +70,7 @@ run = True
 clock = pygame.time.Clock()
 current_screen = 'menu'
 blocksTime = 0
-speedOfBlock = 200
+game.speedOfBlock = 200
 all_block = pygame.sprite.Group()
 settings : SettingsUI = SettingsUI()
 while run:
@@ -107,36 +113,36 @@ while run:
     if current_screen == 'defeat':
         screen.fill((0,0,0))
         draw_background(screen)
-        draw_score(screen,score)
+        draw_score(screen,game.score)
         current_screen=draw_defeat(screen)
         if current_screen == 'quit':
             run=False
             break
         elif current_screen == 'game':
             update_state()
-            score = 0 # Update the score
-            lifes: int = 3 # Refill the lives
-            ques.reload_data() # Reload all the data.
-            ques.next_question() # Load The question
-            label.set_text(ques.question) # Set the question onto the label to change the previously set label
+            game.score = 0 # Update the score
+            game.lifes = 3 # Refill the lives
+            game.ques.reload_data() # Reload all the data.
+            game.ques.next_question() # Load The question
+            label.set_text(game.ques.question) # Set the question onto the label to change the previously set label
             all_block.empty() # empty all the blocks of the previous game
-            falling_block(ques,all_block) # load a new block
+            falling_block(game.ques,all_block) # load a new block
         continue
     
     '''VICTORY SCREEN'''
     if current_screen == 'victory':
         screen.fill((0,0,0))
         draw_background(screen)
-        current_screen = draw_victory(screen, score)
+        current_screen = draw_victory(screen, game.score)
         if current_screen == 'game':
             update_state()
-            score = 0 # Starts the score from 0
-            lifes = 3 # Refill The lifes
-            ques.reload_data() # Load the 30 question into the class again
-            ques.next_question() # Load the question into the object
-            label.set_text(ques.question) # reset the label to the lastest question
+            game.score = 0 # Starts the score from 0
+            game.lifes = 3 # Refill The lifes
+            game.ques.reload_data() # Load the 30 question into the class again
+            game.ques.next_question() # Load the question into the object
+            label.set_text(game.ques.question) # reset the label to the lastest question
             all_block.empty() # Delete all the blocks of previous game
-            falling_block(ques,all_block) # Load a New Block
+            falling_block(game.ques,all_block) # Load a New Block
         elif current_screen == 'quit':
             break
         continue
@@ -147,29 +153,29 @@ while run:
     # Timer to summon Falling Block
     if (globalTime - blocksTime) >= cooldownTimer:
         blocksTime = pygame.time.get_ticks()
-        falling_block(ques, all_block)
-        if score >= 27 and cooldownTimer >= 350:
+        falling_block(game.ques, all_block)
+        if game.score >= 27 and cooldownTimer >= 350:
             cooldownTimer = 200 
-        elif score > 21 and cooldownTimer >= 800:
+        elif game.score > 21 and cooldownTimer >= 800:
              cooldownTimer = 400
-        elif score > 9 and cooldownTimer >= 1000:
+        elif game.score > 9 and cooldownTimer >= 1000:
             cooldownTimer =  800
         elif cooldownTimer >= 1600:
-            cooldownTimer = 2000 - (score%7) * 100 # The range of cooldown 1400 - 2000 
+            cooldownTimer = 2000 - (game.score%7) * 100 # The range of cooldown 1400 - 2000 
         cooldownTimer += random.randint(0,5)*50  #adding 0.0 to 0.5s randomness in summoning falling blocks
 
     # Speed of Falling Blocks
-    if score>=9 and score < 18 and speedOfBlock != 240:
-        speedOfBlock = 240
-    elif score < 27 and score >= 18 and speedOfBlock != 290:
-        speedOfBlock = 290
-    elif score >= 27 and speedOfBlock != 350:
-        speedOfBlock = 350
+    if game.score>=9 and game.score < 18 and game.speedOfBlock != 240:
+        game.speedOfBlock = 240
+    elif game.score < 27 and game.score >= 18 and game.speedOfBlock != 290:
+        game.speedOfBlock = 290
+    elif game.score >= 27 and game.speedOfBlock != 350:
+        game.speedOfBlock = 350
 
     """Collision"""
     collidedBlock : list[Block, bool] =[None, None] # variable to store the collided blocks
     for block in all_block:
-        result = collision(ques, player, block) # Checked whether the block has collided or not.. 
+        result = collision(game.ques, player, block) # Checked whether the block has collided or not.. 
         if result is True: 
             collidedBlock = [block, True] # Store the collided button state as correct block
             break
@@ -178,16 +184,16 @@ while run:
             break
     if collidedBlock[0] is not None: # Works when button/block has collided
         if collidedBlock[1] == True: # Correct block/button 
-            score += 1 
-            play(sfx="ScoreUp")
+            game.score += 1 
+            play(sfx="GAME.scoreUp")
             try:
-                ques.next_question()
-                label.set_text(ques.question)
+                game.ques.next_question()
+                label.set_text(game.ques.question)
             except IndexError:
                 current_screen = "victory"
         elif collidedBlock[1] == False: # Incorrect button collided
-            lifes -= 1
-            if lifes == 0:
+            game.lifes -= 1
+            if game.lifes == 0:
                 current_screen = 'defeat'
         all_block.remove(block)
 
@@ -209,12 +215,12 @@ while run:
     # we draw  background->button ->label->player .. so that player is above button and button is behind label
     screen.fill((0,0,0))
     draw_background(screen)
-    all_block.update(dt, speedOfBlock)
+    all_block.update(dt, game.speedOfBlock)
     # Draw all blocks
     all_block.draw(screen)
     draw_label(screen,label)
     pygame.draw.rect(screen,playerColor,player,border_radius = 8)
-    draw_score(screen,score)
-    heart(lifes)
+    draw_score(screen,game.score)
+    heart(game.lifes)
     pygame.display.flip()
 pygame.quit()

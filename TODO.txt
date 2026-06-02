@@ -27,7 +27,7 @@ Task 12(temp)             Extend Gameplay              Done                     
 
 Task 13                   Extend Gameplay              Done                     (datahandle.py) have an option of creating dynamic polynomial questions :)
 
-Task 14                   New Feature                  Pending                  Add some "power-ups" like partial invincibility, destroy blocks, gain health etc;
+Task 14                   New Feature                  Work-in-Progress         Add some "power-ups" like partial invincibility, destroy blocks, gain health etc;
 
 Task 15                   New Mode                     Pending                  Add LAN capability, added a reference photo for current me have an idea for it. doesn't need to be excat for, could be 2. 
                                                                                 maybe add somekind of distrub powerup exclusive in LAN to disturb other people's play.
