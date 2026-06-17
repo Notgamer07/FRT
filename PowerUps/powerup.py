@@ -4,6 +4,7 @@ class PowerUp(ABC):
 
     NAME = "Unknown"
     ICON = None
+    IMG = None #adding this attribute so that non-instaneous powers can have activation images. and this will be used to draw the power
 
     def __init__(self):
         self.active = False

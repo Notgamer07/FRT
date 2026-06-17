@@ -24,14 +24,15 @@ class PowerUpManager:
 
     def use_next(self, game):
 
-        if self.activatePowerup is not None:
+        if self.activatePowerup is not None: # if any power is activated, return false
             return False
 
-        if not self.inventory:
+        if not self.inventory: # if there is no power in the inventory, return false
             return False
         powerup_cls = self.inventory[0]
         powerup = powerup_cls()
         powerup.activate(game)
+        self.inventory[0] = powerup
         if not powerup.finished():
             self.activatePowerup = powerup
         else:

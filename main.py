@@ -74,10 +74,6 @@ game.label = Label(
     )
 game.label.rect.center = (400,70)
 
-sample_txt = "ps"
-sample_lable = Label(0 ,0 ,(25,25),sample_txt,color=(200,200,200), bold=True, font=('Arial', 25),autofit=True)
-sample_lable.rect.topleft = (5,55)
-
 menuButtons = menu_button()
 
 
@@ -105,11 +101,9 @@ while run:
     if current_screen == 'menu':
         screen.fill((0,0,0))
         cooldownTimer = 2000 # 2 seconds
-        spawnCoolDown = 4000 # 4 seconds 
+        spawnCoolDown = 3500 # 4 seconds 
         
         draw_background(screen)
-        sample_lable.draw(screen) # temp, for the coordinates of the powerup invt
-        
         for i,block in enumerate(menuButtons):
             block.draw(screen)
             if block.isClicked():
@@ -234,7 +228,7 @@ while run:
         if collidedBlock[0] is not None: # Works when button/block has collided
             if collidedBlock[1] == True: # Correct block/button 
                 game.score += 1 
-                play(sfx="GAME.scoreUp")
+                play(sfx="ScoreUp")
                 try:
                     game.ques.next_question()
                     game.label.set_text(game.ques.question)
@@ -253,7 +247,7 @@ while run:
         direction.x = -1
     elif keys[pygame.K_RIGHT] and player.right <= WIDTH: #Pressing Right and player isn't out of right screen
         direction.x = 1
-    elif keys[pygame.K_RSHIFT]:
+    elif keys[pygame.K_RSHIFT]: # activating powerUps
         power.use_next(game)
 
     playerPos += direction * speed * dt
@@ -262,6 +256,8 @@ while run:
     for block in all_block.copy():  # iterate over a copy
         if block.rect.top > HEIGHT:  
             all_block.remove(block)
+
+    power.update(game,dt)
 
     # we draw  background->button ->label->player .. so that player is above button and button is behind label
     screen.fill((0,0,0))
@@ -273,12 +269,11 @@ while run:
     power.pickups.draw(screen)
     
     draw_label(screen,game.label)
-    # sample_lable.draw(screen) # Temporary
     for i, powerups in enumerate(power.inventory):
         powerPos = (10 + i * 35, 70)
         pygame.draw.rect(screen, (255,255,0),(powerPos[0] - 2, powerPos[1] - 2, 36, 36),2)  
         #  32 is the size of powerups images + 4 padding = 36
-        screen.blit(powerups.ICON,powerPos)
+        screen.blit(powerups.IMG,powerPos)
 
 
     pygame.draw.rect(screen,playerColor,player,border_radius = 8)

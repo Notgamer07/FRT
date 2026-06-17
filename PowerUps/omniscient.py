@@ -4,7 +4,8 @@ from pygame import image
 class OmniscientPowerUp(PowerUp):
     NAME = "Omniscient"
     ICON = image.load("assets/powerups/omniscient.png")
-    DURATION = 4
+    DURATION = 400
+    IMG = ICON # should start with ICON ONLY, the activation images will be changed when actiavted.
 
     def __init__(self):
         super().__init__()

@@ -5,6 +5,7 @@ class HeartPowerUp(PowerUp):
 
     NAME = "Heart"
     ICON = image.load("assets/powerups/heart.png")
+    IMG = ICON
 
     def activate(self, game):
         if game.lifes < 3:
