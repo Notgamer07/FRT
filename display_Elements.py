@@ -7,7 +7,7 @@ from datahandle import Question, save_gameState, get_gameState
 
 __all__ = ['falling_block', 'falling_animation', 'draw_defeat', 
            'draw_label', 'draw_background', 'draw_score', 
-           'menu_button', 'draw_victory', 'SettingsUI']
+           'menu_button', 'draw_victory', 'SettingsUI', "draw_best_score"]
 
 defeat_img = pygame.image.load(join(dirname(__file__),'img','defeated.png'))
 defeat_img = pygame.transform.scale(defeat_img, (550,100))
@@ -66,7 +66,9 @@ def falling_animation(screen, buttons, dt, Speed=200):
         button.fall(Speed * dt)  # smooth float-based movement
         button.draw(screen)    
         
-def draw_defeat(screen)->str:
+
+
+def draw_defeat(screen) ->str:
     screen.blit(defeat_img,defeat_rect)
     quitButton = RaisedButton(300,500,(200,60),"QUIT",(250,100,100),(255,50,50), hover = True, autofit=True)
     retry_button = Button(350,400,(100,80),"RETRY",(255, 182, 193),(245, 162, 173),True,autofit=True)
@@ -99,6 +101,14 @@ def draw_score(screen,score):
     text_surf = font.render(gm_score,True,'white',wraplength= 0)
     text_rect = text_surf.get_rect()
     text_rect.topleft = (5,5)
+    screen.blit(text_surf,text_rect)
+
+def draw_best_score(screen, bestScore):
+    gm_score = f'BEST SCORE : {bestScore}'
+    font = pygame.font.SysFont('Arial',25,True,False) #Arial Bold font of size 20
+    text_surf = font.render(gm_score,True,'white',wraplength= 0)
+    text_rect = text_surf.get_rect()
+    text_rect.topleft = (5,35)
     screen.blit(text_surf,text_rect)
 
 def menu_button():

@@ -97,11 +97,15 @@ while run:
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
             run = False
+        if event.type == pygame.KEYDOWN and current_screen == 'game':
+            if event.key == pygame.K_RSHIFT:
+                power.use_next(game)
+            
     '''MENU SCREEN'''
     if current_screen == 'menu':
         screen.fill((0,0,0))
         cooldownTimer = 2000 # 2 seconds
-        spawnCoolDown = 3500 # 4 seconds 
+        spawnCoolDown = 3500 # 3.5 seconds 
         
         draw_background(screen)
         for i,block in enumerate(menuButtons):
@@ -133,6 +137,7 @@ while run:
         screen.fill((0,0,0))
         draw_background(screen)
         draw_score(screen,game.score)
+        draw_best_score(screen, settings.game_state["Best Score"])
         current_screen=draw_defeat(screen)
         if current_screen == 'quit':
             run=False
@@ -237,6 +242,8 @@ while run:
             elif collidedBlock[1] == False: # Incorrect button collided
                 game.lifes -= 1
                 if game.lifes == 0:
+                    settings.game_state["Best Score"] = max(settings.game_state["Best Score"], game.score)
+                    settings._update_game_state("Best Score", settings.game_state["Best Score"])
                     current_screen = 'defeat'
             all_block.remove(block)
 
@@ -247,8 +254,6 @@ while run:
         direction.x = -1
     elif keys[pygame.K_RIGHT] and player.right <= WIDTH: #Pressing Right and player isn't out of right screen
         direction.x = 1
-    elif keys[pygame.K_RSHIFT]: # activating powerUps
-        power.use_next(game)
 
     playerPos += direction * speed * dt
     player.center = (round(playerPos.x), round(playerPos.y))

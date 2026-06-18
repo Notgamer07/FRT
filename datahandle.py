@@ -5,10 +5,25 @@ def read_data()->dict:
         data = json.load(f)
     return data
 
-def get_gameState()->dict:
-    with open('settings.json','r') as f:
-        game_state = json.load(f)
-    return game_state
+# Just to get the path to settings File
+from pathlib import Path
+
+SETTINGS_FILE = Path("settings.json")
+# Default Settings
+DEFAULT_SETTINGS = {
+    "Music": 1,
+    "Sound": 1,
+    "Best Score": 0
+}
+
+def get_gameState():
+    if not SETTINGS_FILE.exists():
+        with open(SETTINGS_FILE, "w") as f:
+            json.dump(DEFAULT_SETTINGS, f, indent=4)
+
+        return DEFAULT_SETTINGS.copy()
+    with open("settings.json", "r") as f:
+        return json.load(f)
 
 def save_gameState(data:dict):
     with open('settings.json','w') as f:
