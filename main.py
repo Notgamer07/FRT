@@ -134,11 +134,13 @@ while run:
 
     '''DEFEAT SCREEN'''
     if current_screen == 'defeat':
+        
         screen.fill((0,0,0))
         draw_background(screen)
         draw_score(screen,game.score)
         draw_best_score(screen, settings.game_state["Best Score"])
         current_screen=draw_defeat(screen)
+        
         if current_screen == 'quit':
             run=False
             break

@@ -72,14 +72,18 @@ def draw_defeat(screen) ->str:
     screen.blit(defeat_img,defeat_rect)
     quitButton = RaisedButton(300,500,(200,60),"QUIT",(250,100,100),(255,50,50), hover = True, autofit=True)
     retry_button = Button(350,400,(100,80),"RETRY",(255, 182, 193),(245, 162, 173),True,autofit=True)
+    settingsButton = RaisedButton(600,400,(100,60),"SETTINGS",(100,200,250),(50,150,250),hover=True,autofit=True)
     retry_button.config(bold=True)
     retry_button.draw(screen)
     quitButton.draw(screen)
+    settingsButton.draw(screen)
     if quitButton.isClicked():
         pygame.quit()
         return 'quit'
     if retry_button.isClicked():
         return 'game'
+    if settingsButton.isClicked():
+        return 'settings'
     pygame.display.update()
     return 'defeat'
 
